@@ -1,0 +1,22 @@
+[package]
+name = "agentdeck"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "A GPU-rendered terminal playground for collaborating CLI agents"
+license = "MIT"
+
+[dependencies]
+anyhow = "1"
+clap = { version = "4", features = ["derive", "env"] }
+eframe = { version = "0.38", default-features = false, features = ["wgpu", "default_fonts", "clipboard", "wayland", "x11"] }
+portable-pty = "0.9"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tempfile = "3"
+vt100 = "0.18"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = "debuginfo"
